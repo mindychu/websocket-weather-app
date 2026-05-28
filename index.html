@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Module 3 Coding Activity - WebSockets  &amp; Async/Await - STARTER - PLEASE FORK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway:400,400i,700">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script><link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+<link rel='stylesheet' href='https://assets.codepen.io/1351055/jquery-ui.min.css'><link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <header>
+	<h1>Module 3 JavaScript Practice - WebSockets &amp; Async/Await</h1>
+	<p>The output for this activity will be visible on the page.</p>
+</header>
+<main>
+	<h2 class="sr-only">WebSockets &amp; Async/Await</h2>
+	<div class="tabs">
+		<ul>
+			<li><a href="#websockets">WebSocket Protocol and Object</a></li>
+			<li><a href="#webSocketHandshake">WebSocket Handshake</a></li>
+			<li><a href="#websocketExample">WebSocket Echo Chat Example</a></li>
+		</ul>
+		<section id="websockets">
+		<h3>WebSocket Protocol and Object</h3>
+		<p>Many web applications need to update the application's screen as soon as new data arrives on the server. Developers use Ajax to dynamically update the application's screen with new server data, but Ajax is designed for the client to initiate the request, not the server. <strong>Polling</strong> is a technique where the client sends an Ajax request periodically to the web server asking if any new data is available. Polling is not always ideal because of the lag time between the server receiving new data and sending the next Ajax request.</p>
+		<p>The <strong>WebSocket protocol</strong> runs over a single TCP connection and allows real-time communication between web servers and web browsers. As long as a WebSocket connection remains open between the browser and web server, the server can send information to the browser at any time.</p>
+		<pre>
+			<code>
+<!-- 				 -->let url = "wss://ws.postman-echo.com/raw";
+<!-- 				 -->let websocket = new WebSocket(url);
+        
+<!-- 				 -->websocket.onopen = function() { 
+<!-- 				 -->   displayMessage("Connected");
+<!-- 				 -->   websocket.send("Hello, WebSockets!"); 
+<!-- 				 -->};
+        
+<!-- 				 -->websocket.onclose = function() { 
+<!-- 				 -->   displayMessage("Disconnected");
+<!-- 				 -->};
+
+<!-- 				 -->websocket.onmessage = function(e) {
+<!-- 				 -->   displayMessage(e.data);
+<!-- 				 -->};
+
+<!-- 				 -->setTimeout(function() {
+<!-- 				 -->   websocket.close() }, 2000);
+        
+<!-- 				 -->function displayMessage(message) {
+<!-- 				 -->   let para = document.createElement("p");
+<!-- 				 -->   para.innerHTML = message;
+<!-- 				 -->   document.getElementById("output").appendChild(para);
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="webSocketHandshake">
+		<h3>WebSocket Handshake</h3>
+		<p>The browser and server perform a WebSocket handshake to establish a WebSocket connection. The browser requests a WebSocket connection by sending the server a WebSocket handshake request, an HTTP request that contains several headers like:</p>
+		<ul>
+			<li>Connection - Value set to "Upgrade"</li>
+			<li>Sec-WebSocket-Key - String produced by the client and used by the server to produce a Sec-WebSocket-Accept string that the client expects in the response</li>
+			<li>Upgrade - Request to upgrade from HTTP to WebSocket protocol</li>
+		</ul>
+		<p>If the server accepts the WebSocket connection request, the server responds with a WebSocket handshake response that contains a 101 status code and several headers:</p>
+		<ul>
+			<li>Connection - Value set to "Upgrade"</li>
+			<li>Sec-WebSocket-Accept - String produced by the server based on the Sec-WebSocket-Key string</li>
+			<li>Upgrade - Upgrade to WebSocket protocol</li>
+		</ul>
+		<p>After the connection is established, the WebSocket protocol messages are sent in a binary format.</p>
+	</section>
+		<section id="websocketExample">
+			<h3>WebSocket Echo Chat Example</h3>
+			<section id="input">
+  			<h4>Your Messages</h4>
+  		</section>
+	  	<section id="output">
+	  		<h4>Response</h4>
+	  	</section>
+	  	<form>
+				<label for="echoMsg">Enter Your Message:</label>
+				<span class="message">Please enter a message before submitting</span>
+				<input type="text" name="echoMsg" id="echoMsg">
+				<input type="submit" name="mySubmit" id="mySubmit">
+			</form>
+		</section>
+	</div>
+	<div class="tabs">
+		<ul>
+			<li><a href="#asyncFunc">async Function</a></li>
+			<li><a href="#await">await Keyword</a></li>
+			<li><a href="#rejectedPromises">Handling Rejected Promises</a></li>
+			<li><a href="#asyncAwaitExample">async/await Example</a></li>
+		</ul>
+		<section id="asyncFunc">
+		<h3>async Function</h3>
+		<p>An <strong>async function</strong> provides simpler syntax for creating an asynchronous function that returns a Promise. An <strong>async function</strong> is a function that is declared with the async keyword. The <strong>async keyword</strong> must appear in a function declaration before the function keyword. An async function fulfills the Promise by returning a value, or rejects the Promise by throwing an exception.</p>
+		<pre>
+			<code>
+<!-- 				 -->// asynchronous function, using the async keyword before the function means that it will return a Promise
+<!-- 				 -->async function loadFromCloudAsync(filename) {
+<!-- 				 -->   if (filename === "Hello.txt") {
+<!-- 				 -->      return "Hello World!";
+<!-- 				 -->   }
+<!-- 				 -->   else {
+<!-- 				 -->      throw Error("File does not exist");
+<!-- 				 -->   }
+<!-- 				 -->}
+
+<!-- 				 -->function dataLoaded(value) {
+<!-- 				 -->   console.log("Data loaded: " + value);
+<!-- 				 -->}
+
+<!-- 				 -->function loadFailed(reason) {
+<!-- 				 -->   console.error(reason.toString());
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="await">
+		<h3>await Keyword</h3>
+		<p>The await keyword simplifies waiting for a Promise to resolve. The <strong>await keyword</strong> is used in an async function to wait for a Promise object to resolve before proceeding to the next statement. Waiting for an asynchronous operation to complete pauses the async function's execution. Then, after the Promise eventually resolves, execution resumes inside the async function at the statement following the await.</p>
+				<pre>
+			<code>
+<!-- 				 -->async function loadDataAsync(filename) {
+<!-- 				 -->   console.log("Loading data...");
+<!-- 				 -->   let data = await loadFromCloudAsync(filename);
+<!-- 				 -->   console.log("Data loaded: " + data);
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="rejectedPromises">
+		<h3>Handling Rejected Promises</h3>
+		<p>An async function uses a try-catch statement to catch the Error object from a rejected Promise.</p>
+		<pre>
+			<code>
+<!-- 				 -->async function loadDataAsync(filename) {
+<!-- 				 -->   console.log("Loading data...");
+<!-- 				 -->   try {
+<!-- 				 -->      let data = await loadFromCloudAsync(filename);
+<!-- 				 -->      console.log("Data loaded: " + data);
+<!-- 				 -->   }
+<!-- 				 -->   catch (exception) {
+<!-- 				 -->      console.log(exception.toString());
+<!-- 				 -->   }
+<!-- 				 -->}
+			</code>
+		</pre>
+	</section>
+		<section id="asyncAwaitExample">
+			<h3>async/await Example</h3>
+			<p>The weather we'll display below will use the same endpoint as our example from Module 2, but we'll use a Promise, Fetch, and async/await in this call.</p>
+			<form>
+				<input type="submit" name="viewWeather" id="viewWeather" value="View My Local Weather">
+			</form>
+			<section id="weather" class="hidden"></section>
+		</section>
+	</div>
+</main>
+<footer>
+	<p>Copyright &copy; 2022 Prof. Barnett GIT418</p>
+</footer>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js'></script><script  src="./script.js"></script>
+
+  </body>
+  
+</html>
